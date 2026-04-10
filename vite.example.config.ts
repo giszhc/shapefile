@@ -1,14 +1,15 @@
-import { defineConfig } from 'vite'
+import {defineConfig} from 'vite'
 
 export default defineConfig({
-  root: 'example',
-  build: {
-    outDir: '../dist-example',
-    emptyOutDir: true,
-    rollupOptions: {
-      input: {
-        main: 'example/index.html'
-      }
+    root: 'example',
+    base: './',
+    build: {
+        outDir: '../docs',
+        emptyOutDir: true,
+        rollupOptions: {
+            input: {
+                main: 'example/index.html'
+            }
+        }
     }
-  }
 })
