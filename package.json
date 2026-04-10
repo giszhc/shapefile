@@ -1,0 +1,48 @@
+{
+  "name": "@giszhc/shapefile",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Shapefile 和 GeoJSON 格式双向转换库",
+  "files": [
+    "dist",
+    "types"
+  ],
+  "module": "dist/shapefile.js",
+  "types": "types/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giszhc/shapefile.git"
+  },
+  "bugs": {
+    "url": "https://github.com/giszhc/shapefile/issues"
+  },
+  "keywords": [
+    "geojson",
+    "shapefile",
+    "converter",
+    "gis"
+  ],
+  "homepage": "https://github.com/giszhc/shapefile#readme",
+  "scripts": {
+    "dev": "vite",
+    "dev:example": "vite --config vite.example.config.ts",
+    "build": "vite build && pnpm run build:types",
+    "build:example": "vite build --config vite.example.config.ts",
+    "build:types": "tsc -p tsconfig.build.json",
+    "preview": "vite preview",
+    "preview:example": "vite preview --config vite.example.config.ts"
+  },
+  "dependencies": {
+    "@mapbox/shp-write": "^0.4.3",
+    "shpjs": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/shpjs": "^3.4.7",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4"
+  }
+}
