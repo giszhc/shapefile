@@ -82,8 +82,12 @@ async function convertShpToGeoJSON(input: File | string) {
   const resultEl = document.getElementById('shpResult');
   const statsEl = document.getElementById('shpStats');
   const downloadBtn = document.getElementById('downloadGeoJSON');
+  const loadingOverlay = document.getElementById('loadingOverlay');
 
   try {
+    // 显示加载动画
+    loadingOverlay!.style.display = 'flex';
+    
     statusEl!.innerHTML = '<div class="status info">正在转换...</div>';
     outputEl!.style.display = 'none';
     statsEl!.style.display = 'none';
@@ -91,6 +95,9 @@ async function convertShpToGeoJSON(input: File | string) {
 
     const geojson = await shpToGeoJSON(input);
     currentGeoJSON = geojson;
+
+    // 隐藏加载动画
+    loadingOverlay!.style.display = 'none';
 
     // 显示统计信息
     const featureCount = geojson.features.length;
@@ -109,6 +116,8 @@ async function convertShpToGeoJSON(input: File | string) {
     statusEl!.innerHTML = '<div class="status success">✅ 转换成功！</div>';
 
   } catch (error) {
+    // 隐藏加载动画
+    loadingOverlay!.style.display = 'none';
     statusEl!.innerHTML = `<div class="status error">❌ 转换失败: ${(error as Error).message}</div>`;
     console.error(error);
   }
@@ -160,18 +169,27 @@ document.getElementById('convertBtn')?.addEventListener('click', async () => {
 
   const statusEl = document.getElementById('geojsonStatus');
   const downloadBtn = document.getElementById('downloadShp');
+  const loadingOverlay = document.getElementById('loadingOverlay');
 
   try {
+    // 显示加载动画
+    loadingOverlay!.style.display = 'flex';
+    
     statusEl!.innerHTML = '<div class="status info">正在转换...</div>';
     downloadBtn!.setAttribute('disabled', 'true');
 
     const zipBlob = await geoJSONToShp(currentGeoJSON, 'output');
     currentShpBlob = zipBlob;
 
+    // 隐藏加载动画
+    loadingOverlay!.style.display = 'none';
+
     downloadBtn!.removeAttribute('disabled');
     statusEl!.innerHTML = '<div class="status success">✅ 转换成功！点击下载按钮获取 Shapefile</div>';
 
   } catch (error) {
+    // 隐藏加载动画
+    loadingOverlay!.style.display = 'none';
     statusEl!.innerHTML = `<div class="status error">❌ 转换失败: ${(error as Error).message}</div>`;
     console.error(error);
   }
